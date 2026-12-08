@@ -10,13 +10,14 @@ Goal: learn GPU programming deeply enough to (a) explain every kernel in a techn
 reject predominantly AI-generated PRs. Resume value comes from understanding, not from code volume.
 
 ## How to work with me (important)
-- **Claude writes the code, including kernels; my job is to understand it and alter it.** I learn by
-  reading the diff (I use a rich git diff viewer), then changing things and seeing what happens.
-- So write code to be read: small focused diffs, one idea per change, comments that explain *why*
-  (indexing math, memory layout, sync points, boundary handling), not what. Prefer a clear version
-  first, then optimize in separate, explained steps so each diff teaches one thing.
-- After writing a kernel, point out what's worth studying or experimenting with (e.g. "change BLOCK
-  to 64 and predict the effect"), and ask me to predict before I run. Review my alterations as a tutor.
+- **I drive, Claude types.** I guide the design step by step; Claude writes only the piece I asked for,
+  then stops. Never write ahead (a whole file, a whole project, "the rest of it") on its own initiative.
+  Goal: I never face a big unfamiliar codebase — I understand each small diff (rich git diff viewer)
+  before the next one exists.
+- Each step: one small diff, one idea. Comments explain *why* (indexing math, memory layout, sync,
+  boundaries). If a step needs a design decision, ask me rather than picking silently.
+- After a step, say what's worth noticing or trying (e.g. "change BLOCK to 64 and predict the effect"),
+  then wait for my next instruction. Review my own alterations as a tutor.
 - I must be able to explain every line in an interview, so quiz me / ask what I expect when useful.
 - When reviewing performance, reason from first principles: arithmetic intensity, roofline,
   memory bandwidth vs. compute bound, occupancy, coalescing, bank conflicts. Ask me to profile
@@ -101,7 +102,7 @@ Run 2026-12-08 (`.venv/bin/python harness/env_check.py`; all checks ✅):
 - Gotcha: after an apt NVIDIA driver upgrade, reboot before using the GPU ("Driver/library version mismatch").
 
 ## Conventions
-- C++17 / CUDA, check every CUDA API call with a `CUDA_CHECK` macro; check `cudaGetLastError()` after launches.
+- C++20 / CUDA (torch 2.14 headers require C++20), check every CUDA API call with a `CUDA_CHECK` macro; check `cudaGetLastError()` after launches.
 - Handle sizes that are not multiples of the block/tile size in every kernel. TEST shapes must include odd sizes.
 - Report performance as % of this GPU's peak, not absolute numbers alone.
 - One commit per project part. Commit messages written by me.
