@@ -14,7 +14,7 @@
         }                                                                              \
     } while (0)
 
-void launch_add(const float* a, const float* b, float* c, int n);  // defined in kernel.cu
+void launch_add(const float* a, const float* b, float* c, int n, int threads);  // defined in kernel.cu
 
 int main() {
     int n = 1000;
@@ -32,7 +32,8 @@ int main() {
     CUDA_CHECK(cudaMemcpy(d_a, a.data(), bytes, cudaMemcpyHostToDevice));
     CUDA_CHECK(cudaMemcpy(d_b, b.data(), bytes, cudaMemcpyHostToDevice));
 
-    launch_add(d_a, d_b, d_c, n);
+    int threads = 256;  // threads per block: multiple of 32 (warp size), max 1024
+    launch_add(d_a, d_b, d_c, n, threads);
     CUDA_CHECK(cudaGetLastError());       // launch errors (bad config) show up here
     CUDA_CHECK(cudaDeviceSynchronize());  // errors inside the kernel show up here
 

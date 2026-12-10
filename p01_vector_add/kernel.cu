@@ -6,8 +6,7 @@ __global__ void add(const float* a, const float* b, float* c, int n) {
 }
 
 // Host-side launcher: main.cpp calls this, since only nvcc understands <<<>>>.
-void launch_add(const float* a, const float* b, float* c, int n) {
-    int threads = 256;
+void launch_add(const float* a, const float* b, float* c, int n, int threads) {
     int blocks = (n + threads - 1) / threads;  // round up so every element gets a thread
     add<<<blocks, threads>>>(a, b, c, n);
 }
